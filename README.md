@@ -6,9 +6,9 @@ NRP: 5024251019
 
 Aplikasi web navigasi dengan beberapa titik tujuan (mirip fitur multi tujuan di Grab atau Gojek). Pengguna memilih 1 titik awal dan beberapa titik tujuan langsung di peta OpenStreetMap, lalu aplikasi menampilkan serta membandingkan rute menggunakan dua cara: Sesuai Urutan dan Otomatis (Greedy Algorithm).
 
-## Simulasi Video
+## Simulasi Demo
 
-(Tambahkan link video demo atau GIF di sini)
+![Simulasi Aplikasi Navigasi Multi Tujuan](./screenshoot/demo.gif)
 
 ## Fitur
 
@@ -21,7 +21,7 @@ Aplikasi web navigasi dengan beberapa titik tujuan (mirip fitur multi tujuan di 
 ## Struktur File
 
 - `index.html` : tampilan halaman web (sidebar, peta, modal graph)
-- `style.css` : styling antarmuka
+- `style.css` : styling interface
 - `algo.js` : struktur data matriks jarak, rumus Haversine, mode Sesuai Urutan, dan algoritma Greedy
 - `app.js` : peta Leaflet, ambil rute dari OSRM API, animasi titik bergerak, dan update tampilan
 
@@ -36,7 +36,7 @@ Aplikasi web navigasi dengan beberapa titik tujuan (mirip fitur multi tujuan di 
 Jalankan lewat server lokal (atau VS Code Live Server) agar peta OpenStreetMap bisa dimuat dengan normal:
 
 ```bash
-python -m http.server 8080
+python -m http.server 8000
 ```
 
-Lalu buka `http://localhost:8080` di browser.
+Lalu buka `http://localhost:8000` di browser.
