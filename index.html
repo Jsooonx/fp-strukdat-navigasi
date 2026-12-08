@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navigasi Multi Tujuan — Final Project Struktur Data</title>
+
+  <!-- buat load font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- buat load CSS peta Leaflet -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- buat sidebar kontrol & hasil -->
+    <aside class="sidebar" aria-label="Panel Navigasi">
+      <header class="sidebar-header">
+        <div class="brand-row">
+          <div>
+            <h1 class="app-title">Navigasi Multi Tujuan</h1>
+            <p class="app-subtitle">Final Project Struktur Data<br />M. Gielang Fitrawan Mukhlish 5024251019</p>
+          </div>
+        </div>
+        <div id="status-guide" class="guide-banner">
+          Klik di peta untuk menentukan <strong>Titik Awal (A)</strong>.
+        </div>
+      </header>
+
+      <div class="sidebar-content">
+        <!-- buat daftar titik yang dipilih -->
+        <section class="panel-card" aria-labelledby="points-heading">
+          <div class="section-head">
+            <h2 id="points-heading" class="section-title">Titik Perjalanan</h2>
+            <span id="points-count" class="count-badge">0 titik</span>
+          </div>
+
+          <ul id="points-list" class="points-list">
+            <li class="empty-state">
+              Belum ada titik dipilih. Klik langsung pada peta untuk memilih titik awal lalu beberapa titik tujuan.
+            </li>
+          </ul>
+
+          <div class="action-group">
+            <button id="btn-sequential" class="btn btn-secondary" type="button" disabled>
+              Sesuai Urutan
+            </button>
+            <button id="btn-greedy" class="btn btn-primary" type="button" disabled>
+              Otomatis (Greedy)
+            </button>
+          </div>
+
+          <div class="sub-actions">
+            <button id="btn-graph-modal" class="btn btn-ghost btn-sm" type="button" disabled>
+              Lihat Graph &amp; Matriks Jarak
+            </button>
+            <button id="btn-reset" class="btn btn-danger-ghost btn-sm" type="button" disabled>
+              Ulang / Reset
+            </button>
+          </div>
+        </section>
+
+        <!-- buat notif peringatan kalau fallback -->
+        <div id="warning-banner" class="alert-banner hidden" role="status"></div>
+
+        <!-- buat nampilin hasil perhitungan rute -->
+        <section id="results-section" class="results-stack hidden" aria-live="polite">
+          <!-- buat tab ganti mode rute di map -->
+          <div class="mode-tabs" role="tablist" aria-label="Pilih mode rute di peta">
+            <button id="tab-sequential" class="mode-tab" type="button" role="tab" aria-selected="false">
+              <span class="mode-tab__label">Sesuai Urutan</span>
+              <span id="tab-sequential-km" class="mode-tab__km">0.00 km</span>
+            </button>
+            <button id="tab-greedy" class="mode-tab" type="button" role="tab" aria-selected="false">
+              <span class="mode-tab__label">Otomatis (Greedy)</span>
+              <span id="tab-greedy-km" class="mode-tab__km">0.00 km</span>
+            </button>
+          </div>
+
+          <!-- buat ringkasan mode yang aktif -->
+          <div class="panel-card">
+            <div class="summary-top">
+              <div>
+                <span id="active-mode-badge" class="mode-pill">Otomatis (Greedy)</span>
+                <p id="active-mode-desc" class="mode-desc">
+                  Memilih titik tujuan terdekat di setiap langkah.
+                </p>
+              </div>
+              <div class="total-metric">
+                <span class="total-metric__label">Jarak Total</span>
+                <span id="active-total-km" class="total-metric__value">0.00 km</span>
+              </div>
+            </div>
+
+            <div class="sequence-block">
+              <span class="block-label">Urutan Kunjungan</span>
+              <div id="visit-sequence" class="sequence-chips"></div>
+            </div>
+
+            <div class="segments-block">
+              <span class="block-label">Jarak Tiap Ruas</span>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ruas</th>
+                      <th>Dari &rarr; Ke</th>
+                      <th class="num-col">Jarak</th>
+                    </tr>
+                  </thead>
+                  <tbody id="segments-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- buat kartu perbandingan sesuai urutan vs greedy -->
+          <div class="panel-card">
+            <div class="section-head">
+              <h2 class="section-title">Perbandingan Mode</h2>
+              <span id="comparison-badge" class="delta-badge">-</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table compare-table">
+                <thead>
+                  <tr>
+                    <th>Metode</th>
+                    <th>Urutan</th>
+                    <th class="num-col">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-tbody"></tbody>
+              </table>
+            </div>
+
+            <p id="comparison-note" class="comparison-note"></p>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- buat area nampilin map -->
+    <main class="map-stage">
+      <div id="map" class="map-canvas" aria-label="Peta OpenStreetMap interaktif"></div>
+
+      <!-- buat status melayang di atas map -->
+      <div class="map-overlay-top">
+        <div id="map-floating-pill" class="floating-pill">
+          <span class="status-dot"></span>
+          <span id="map-floating-text">Klik peta untuk menempatkan Titik Awal (A)</span>
+        </div>
+        <div id="loading-pill" class="floating-pill floating-pill--loading hidden">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Menghitung jarak jalan via OSRM...</span>
+        </div>
+      </div>
+
+      <!-- buat legenda titik awal & tujuan -->
+      <div class="map-legend">
+        <span class="legend-item"><i class="legend-dot legend-dot--origin"></i> Titik Awal (A)</span>
+        <span class="legend-item"><i class="legend-dot legend-dot--dest"></i> Titik Tujuan (1, 2, ...)</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- buat modal visualisasi graph & matriks jarak -->
+  <div id="graph-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <div>
+          <h2 id="modal-title" class="modal-title">Visualisasi Graph &amp; Matriks Jarak</h2>
+          <p id="modal-subtitle" class="modal-subtitle">
+            Complete Weighted Directed Graph (Adjacency Matrix N &times; N dalam satuan km)
+          </p>
+        </div>
+        <button id="btn-close-modal" class="icon-close-btn" type="button" aria-label="Tutup">&times;</button>
+      </header>
+
+      <div class="modal-body">
+        <div class="modal-grid">
+          <!-- buat diagram graph SVG -->
+          <div class="viz-box">
+            <div class="viz-box__head">
+              <h3>Diagram Graf (<span id="graph-mode-label">Greedy</span>)</h3>
+              <span class="viz-hint">Garis tebal = ruas terpilih</span>
+            </div>
+            <div id="graph-svg-container" class="graph-svg-wrap"></div>
+          </div>
+
+          <!-- buat tabel matriks jarak -->
+          <div class="viz-box">
+            <div class="viz-box__head">
+              <h3>Matriks Jarak (Adjacency Matrix)</h3>
+              <span id="matrix-source-badge" class="source-pill">OSRM</span>
+            </div>
+            <div id="matrix-table-container" class="matrix-scroll"></div>
+            <p class="matrix-footnote">
+              Sel yang disorot hijau menunjukkan sisi <code>weight[u][v]</code> yang dilalui rute aktif.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- buat load JS peta Leaflet -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- buat jalanin algoritma & script utama aplikasi -->
+  <script src="./algo.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
