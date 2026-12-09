@@ -1,4 +1,5 @@
-// buat hitung jarak garis lurus (haversine) kalau osrm lagi error
+// untuk menghitung jarak garis lurus antara 2 titik koordinat (lat = lintang, lng= bujur) dalam satuan km.
+// sebagai fallback kalau server OSRM down/internet lambat.
 function hitungHaversine(p1, p2) {
   if (p1.lat === p2.lat && p1.lng === p2.lng) return 0;
 
@@ -15,7 +16,8 @@ function hitungHaversine(p1, p2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-// buat bikin matriks jarak NxN pakai haversine
+// mengubah daftar titik menjadi matriks jarak (adjacency matrix) 2 dimensi berukuran n x n.
+// cara baca matriks [i][j] = jarak dari titik ke-i ke titik ke-j.
 function buatMatriksHaversine(titik) {
   const n = titik.length;
   const matriks = [];
@@ -30,7 +32,7 @@ function buatMatriksHaversine(titik) {
   return matriks;
 }
 
-// buat algo mode 1: rute sesuai urutan klik user (0 -> 1 -> 2 -> ...)
+// untuk menghitung rute mode 1 (sesuai urutan) dan mengunjungi titik sesuai urutan klik user.
 function ruteSesuaiUrutan(titik, matriks) {
   const urutan = [];
   const ruas = [];
@@ -58,24 +60,24 @@ function ruteSesuaiUrutan(titik, matriks) {
   return { mode: 'sequential', urutan: urutan, ruas: ruas, totalKm: totalKm };
 }
 
-// buat algo mode 2: greedy (selalu cari tujuan terdekat yang belum dikunjungi)
+// untuk menghitung rute mode 2 (greedy), mengabaikan urutan klik user dan selalu memilih titik tujuan terdekat yang belum dikunjungi.
 function ruteGreedy(titik, matriks) {
   const n = titik.length;
   const sudahDikunjungi = new Array(n).fill(false);
 
-  let sekarang = 0; // mulai dari Titik Awal (A)
+  let sekarang = 0; // mulai dari titik awal (A)
   sudahDikunjungi[0] = true;
 
   const urutan = [0];
   const ruas = [];
   let totalKm = 0;
 
-  // buat ulangi sebanyak jumlah tujuan (n - 1 kali)
+  // mengulangi sebanyak jumlah tujuan (n-1) kali.
   for (let langkah = 1; langkah < n; langkah++) {
     let terdekat = -1;
     let jarakMin = Infinity;
 
-    // buat cek semua titik yang belum dikunjungi
+    // mengecek semua titik yang belum dikunjungi.
     for (let i = 1; i < n; i++) {
       if (!sudahDikunjungi[i] && matriks[sekarang][i] < jarakMin) {
         jarakMin = matriks[sekarang][i];
@@ -100,7 +102,7 @@ function ruteGreedy(titik, matriks) {
   return { mode: 'greedy', urutan: urutan, ruas: ruas, totalKm: totalKm };
 }
 
-// buat bandingin total jarak sesuai urutan vs greedy
+// untuk membandingkan total jarak sesuai urutan vs greedy.
 function bandingkanRute(hasilUrutan, hasilGreedy) {
   const selisih = hasilUrutan.totalKm - hasilGreedy.totalKm;
   const persen = hasilUrutan.totalKm > 0 ? (selisih / hasilUrutan.totalKm) * 100 : 0;

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Navigasi Multi Tujuan — Final Project Struktur Data</title>
 
-  <!-- buat load font Inter -->
+  <!-- untuk memuat font Inter. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- buat load CSS peta Leaflet -->
+  <!-- untuk memuat CSS peta Leaflet. -->
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -22,7 +22,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- buat sidebar kontrol & hasil -->
+    <!-- untuk sidebar kontrol dan hasil. -->
     <aside class="sidebar" aria-label="Panel Navigasi">
       <header class="sidebar-header">
         <div class="brand-row">
@@ -37,7 +37,7 @@
       </header>
 
       <div class="sidebar-content">
-        <!-- buat daftar titik yang dipilih -->
+        <!-- untuk daftar titik yang dipilih user. -->
         <section class="panel-card" aria-labelledby="points-heading">
           <div class="section-head">
             <h2 id="points-heading" class="section-title">Titik Perjalanan</h2>
@@ -69,12 +69,12 @@
           </div>
         </section>
 
-        <!-- buat notif peringatan kalau fallback -->
+        <!-- untuk notifikasi peringatan kalau fallback ke haversine. -->
         <div id="warning-banner" class="alert-banner hidden" role="status"></div>
 
-        <!-- buat nampilin hasil perhitungan rute -->
+        <!-- untuk menampilkan hasil perhitungan rute. -->
         <section id="results-section" class="results-stack hidden" aria-live="polite">
-          <!-- buat tab ganti mode rute di map -->
+          <!-- untuk tab ganti mode rute di map. -->
           <div class="mode-tabs" role="tablist" aria-label="Pilih mode rute di peta">
             <button id="tab-sequential" class="mode-tab" type="button" role="tab" aria-selected="false">
               <span class="mode-tab__label">Sesuai Urutan</span>
@@ -86,7 +86,7 @@
             </button>
           </div>
 
-          <!-- buat ringkasan mode yang aktif -->
+          <!-- untuk ringkasan mode yang aktif. -->
           <div class="panel-card">
             <div class="summary-top">
               <div>
@@ -123,7 +123,7 @@
             </div>
           </div>
 
-          <!-- buat kartu perbandingan sesuai urutan vs greedy -->
+          <!-- untuk kartu perbandingan sesuai urutan vs greedy. -->
           <div class="panel-card">
             <div class="section-head">
               <h2 class="section-title">Perbandingan Mode</h2>
@@ -149,11 +149,11 @@
       </div>
     </aside>
 
-    <!-- buat area nampilin map -->
+    <!-- untuk area menampilkan map. -->
     <main class="map-stage">
       <div id="map" class="map-canvas" aria-label="Peta OpenStreetMap interaktif"></div>
 
-      <!-- buat status melayang di atas map -->
+      <!-- untuk status melayang di atas map. -->
       <div class="map-overlay-top">
         <div id="map-floating-pill" class="floating-pill">
           <span class="status-dot"></span>
@@ -165,7 +165,7 @@
         </div>
       </div>
 
-      <!-- buat legenda titik awal & tujuan -->
+      <!-- untuk legenda titik awal dan tujuan. -->
       <div class="map-legend">
         <span class="legend-item"><i class="legend-dot legend-dot--origin"></i> Titik Awal (A)</span>
         <span class="legend-item"><i class="legend-dot legend-dot--dest"></i> Titik Tujuan (1, 2, ...)</span>
@@ -173,7 +173,7 @@
     </main>
   </div>
 
-  <!-- buat modal visualisasi graph & matriks jarak -->
+  <!-- untuk modal visualisasi graph dan matriks jarak. -->
   <div id="graph-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <header class="modal-header">
@@ -188,7 +188,7 @@
 
       <div class="modal-body">
         <div class="modal-grid">
-          <!-- buat diagram graph SVG -->
+          <!-- untuk diagram graph SVG. -->
           <div class="viz-box">
             <div class="viz-box__head">
               <h3>Diagram Graf (<span id="graph-mode-label">Greedy</span>)</h3>
@@ -197,7 +197,7 @@
             <div id="graph-svg-container" class="graph-svg-wrap"></div>
           </div>
 
-          <!-- buat tabel matriks jarak -->
+          <!-- untuk tabel matriks jarak. -->
           <div class="viz-box">
             <div class="viz-box__head">
               <h3>Matriks Jarak (Adjacency Matrix)</h3>
@@ -213,14 +213,14 @@
     </div>
   </div>
 
-  <!-- buat load JS peta Leaflet -->
+  <!-- untuk memuat JS peta Leaflet. -->
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""
   ></script>
 
-  <!-- buat jalanin algoritma & script utama aplikasi -->
+  <!-- untuk menjalankan algoritma dan script utama aplikasi. -->
   <script src="./algo.js"></script>
   <script src="./app.js"></script>
 </body>

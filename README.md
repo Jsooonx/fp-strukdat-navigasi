@@ -1,4 +1,4 @@
-# Aplikasi Navigasi Multi Tujuan
+# Webapp Navigasi Multi Tujuan
 
 Final Project Struktur Data  
 Nama: M. Gielang Fitrawan Mukhlish  

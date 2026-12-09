@@ -1,7 +1,7 @@
-// buat warna garis rute beda-beda tiap ruas
+// array warna HEX untuk membedakan tiap rute di peta.
 const WARNA = ['#059669', '#2563eb', '#7c3aed', '#d97706', '#e11d48', '#0891b2'];
 
-// buat nyimpen data aplikasi
+// variabel untuk menyimpan data aplikasi.
 let titik = [];
 let matriks = [];
 let sumber = 'osrm';
@@ -12,10 +12,10 @@ let loading = false;
 let animTimer = null;
 let titikJalan = null;
 
-// buat helper ambil elemen HTML biar pendek
+// helper untuk mengambil elemen HTML.
 const $ = (id) => document.getElementById(id);
 
-// buat nampilin map OpenStreetMap (jalankan lewat localhost / Live Server biar tidak diblokir)
+// untuk menampilkan map OpenStreetMap. (harus dijalankan lewat server live supaya tidak keblokir)
 const map = L.map('map', { center: [-7.2819, 112.7953], zoom: 14, zoomControl: false });
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -26,14 +26,14 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 const layerRute = L.layerGroup().addTo(map);
 const layerMarker = L.layerGroup().addTo(map);
 
-// buat nambah titik waktu user klik map
+// untuk nambah titik ketika user klik map.
 map.on('click', (e) => {
   if (loading) return;
   titik.push({ lat: e.latlng.lat, lng: e.latlng.lng });
   updateSemuaTitik();
 });
 
-// buat hapus 1 titik atau reset semua
+// untuk hapus 1 titik atau reset semua.
 function hapusTitik(i) {
   if (loading) return;
   titik.splice(i, 1);
@@ -46,7 +46,7 @@ function resetSemua() {
   updateSemuaTitik();
 }
 
-// buat rapiin label titik, hapus rute lama, lalu refresh marker & sidebar
+// merapihkan label titik, hapus rute lama, dan refresh marker dan sidebar.
 function updateSemuaTitik() {
   titik.forEach((t, i) => {
     t.isOrigin = i === 0;
@@ -54,7 +54,7 @@ function updateSemuaTitik() {
     t.kode = i === 0 ? 'A' : 'T' + i;
   });
 
-  // buat reset hasil lama setiap titik berubah
+  // untuk mereset hasil lama ketika ada perubahan pada titik.
   hasil = { sequential: null, greedy: null };
   garis = { sequential: null, greedy: null };
   modeAktif = '';
@@ -67,7 +67,7 @@ function updateSemuaTitik() {
   tampilinSidebarTitik();
 }
 
-// buat nampilin marker titik awal & tujuan di map
+// untuk menampilkan marker titik awal dan tujuan di map.
 function gambarMarker(urutan) {
   layerMarker.clearLayers();
 
@@ -88,7 +88,7 @@ function gambarMarker(urutan) {
   });
 }
 
-// buat update daftar titik & status tombol di sidebar
+// untuk update daftar titik & status tombol di sidebar
 function tampilinSidebarTitik() {
   const n = titik.length;
   $('points-count').textContent = n + ' titik';
@@ -129,7 +129,7 @@ function tampilinSidebarTitik() {
     .join('');
 }
 
-// buat ambil matriks jarak jalan dari osrm (fallback ke haversine kalau error)
+// untuk mengambil matriks jarak jalan dari osrm (fallback ke haversine kalau error).
 async function ambilMatriks() {
   const coords = titik.map((t) => `${t.lng.toFixed(6)},${t.lat.toFixed(6)}`).join(';');
   try {
@@ -149,7 +149,7 @@ async function ambilMatriks() {
   }
 }
 
-// buat ambil garis rute jalan raya dari osrm (fallback garis lurus kalau error)
+// untuk mengambil garis rute jalan raya dari osrm (fallback garis lurus kalau error)
 async function ambilGaris(urutan) {
   const list = urutan.map((i) => titik[i]);
   const lurus = list.slice(0, -1).map((a, i) => [[a.lat, a.lng], [list[i + 1].lat, list[i + 1].lng]]);
@@ -171,7 +171,7 @@ async function ambilGaris(urutan) {
   }
 }
 
-// buat jalankan algoritma sesuai urutan & greedy lalu tampilkan
+// untuk menjalankan algoritma sesuai urutan dan greedy, lalu menampilkannya.
 async function jalankan(mode) {
   if (loading || titik.length < 3) return;
   if (hasil.sequential) return tampilinMode(mode);
@@ -193,7 +193,7 @@ async function jalankan(mode) {
   tampilinMode(mode);
 }
 
-// buat nampilin rute terpilih di map + tabel hasil & perbandingan
+// untuk menampilkan rute terpilih di map + tabel hasil dan perbandingan
 function tampilinMode(mode) {
   if (!hasil[mode]) return;
   modeAktif = mode;
@@ -205,7 +205,7 @@ function tampilinMode(mode) {
   gambarMarker(aktif.urutan);
   gambarRute(garis[mode], aktif.ruas);
 
-  // buat update tab & ringkasan
+  // untuk update tab dan ringkasan.
   $('results-section').classList.remove('hidden');
   $('btn-graph-modal').disabled = false;
   $('tab-sequential-km').textContent = hasil.sequential.totalKm.toFixed(2) + ' km';
@@ -222,12 +222,12 @@ function tampilinMode(mode) {
   $('map-floating-text').textContent =
     `Mode ${isGreedy ? 'Greedy' : 'Sesuai Urutan'} · Total ${aktif.totalKm.toFixed(2)} km (${sumber.toUpperCase()})`;
 
-  // buat urutan kunjungan (A -> T2 -> T1)
+  // untuk urutan kunjungan (A -> T1 -> T2 ... dst).
   $('visit-sequence').innerHTML = aktif.urutan
     .map((idx) => `<span class="seq-chip ${titik[idx].isOrigin ? 'seq-chip--origin' : ''}">${titik[idx].kode}</span>`)
     .join('<span class="seq-arrow">&rarr;</span>');
 
-  // buat tabel jarak tiap ruas
+  // untuk tabel jarak tiap ruas.
   $('segments-tbody').innerHTML = aktif.ruas
     .map((r, i) => `
       <tr>
@@ -238,7 +238,7 @@ function tampilinMode(mode) {
     `)
     .join('');
 
-  // buat tabel perbandingan mode
+  // untuk tabel perbandingan mode.
   const teksSeq = hasil.sequential.urutan.map((i) => titik[i].kode).join(' → ');
   const teksGrd = hasil.greedy.urutan.map((i) => titik[i].kode).join(' → ');
   $('comparison-tbody').innerHTML = `
@@ -266,7 +266,7 @@ function tampilinMode(mode) {
   }
 }
 
-// buat gambar garis rute berwarna & label km di map
+// untuk menampilkan garis rute berwarna dan label km di map.
 function gambarRute(daftarGaris, daftarRuas) {
   hentiAnimasi();
   layerRute.clearLayers();
@@ -295,7 +295,7 @@ function gambarRute(daftarGaris, daftarRuas) {
   mulaiAnimasi(daftarGaris);
 }
 
-// buat matiin animasi titik bergerak
+// untuk mematikan animasi titik bergerak.
 function hentiAnimasi() {
   cancelAnimationFrame(animTimer);
   animTimer = null;
@@ -303,9 +303,9 @@ function hentiAnimasi() {
   titikJalan = null;
 }
 
-// buat animasi titik bulat gerak mulus (60fps) & loop menyusuri rute
+// untuk animasi titik bulat yang smooth (60fps) dan loop menyusuri rute
 function mulaiAnimasi(daftarGaris) {
-  // buat gabungin semua koordinat dan buang titik kembar yang bersebelahan
+  // untuk menggabungkan semua koordinat dan membuang titik kembar yang bersebelahan.
   const jalur = [];
   daftarGaris.forEach((g) => {
     g.forEach((pt) => {
@@ -317,7 +317,7 @@ function mulaiAnimasi(daftarGaris) {
   });
   if (jalur.length < 2) return;
 
-  // buat hitung total panjang rute biar kecepatan gerak selalu rata
+  // untuk menghitung total panjang rute biar kecepatan gerak selalu rata
   let totalPanjang = 0;
   for (let k = 0; k < jalur.length - 1; k++) {
     totalPanjang += Math.hypot(jalur[k + 1][0] - jalur[k][0], jalur[k + 1][1] - jalur[k][1]);
@@ -332,7 +332,7 @@ function mulaiAnimasi(daftarGaris) {
   });
   titikJalan = L.marker(jalur[0], { icon, interactive: false, zIndexOffset: 1500 }).addTo(map);
 
-  const kecepatan = totalPanjang / 8000; // buat 1 putaran penuh sekitar 8 detik
+  const kecepatan = totalPanjang / 8000; // untuk 1 putaran penuh sekitar 8 detik
   let i = 0;
   let maju = 0;
   let waktuLalu = null;
@@ -345,7 +345,7 @@ function mulaiAnimasi(daftarGaris) {
     waktuLalu = waktuSekarang;
     maju += kecepatan * dt;
 
-    // buat geser posisi mulus di antara titik jalur[i] dan jalur[i+1]
+    // untuk menggeser posisi titik secara mulus di antara titik jalur[i] dan jalur[i+1]
     while (i < jalur.length - 1) {
       const panjang = Math.hypot(jalur[i + 1][0] - jalur[i][0], jalur[i + 1][1] - jalur[i][1]);
       if (panjang === 0) {
@@ -363,7 +363,7 @@ function mulaiAnimasi(daftarGaris) {
       i++;
     }
 
-    // buat ulang dari awal kalau sudah sampai titik tujuan terakhir
+    // untuk mengulang dari awal kalau sudah sampai titik tujuan terakhir.
     if (i >= jalur.length - 1) {
       i = 0;
       maju = 0;
@@ -375,7 +375,7 @@ function mulaiAnimasi(daftarGaris) {
   animTimer = requestAnimationFrame(gerak);
 }
 
-// buat buka modal visualisasi graph SVG & matriks jarak
+// untuk membuka modal visualisasi graph SVG dan matriks jarak
 function bukaModal() {
   const aktif = hasil[modeAktif];
   if (!aktif) return;
@@ -383,11 +383,11 @@ function bukaModal() {
   $('graph-mode-label').textContent = modeAktif === 'greedy' ? 'Otomatis (Greedy)' : 'Sesuai Urutan';
   $('matrix-source-badge').textContent = sumber === 'osrm' ? 'Jarak Jalan (OSRM)' : 'Jarak Haversine';
 
-  // buat tandai sisi yang dipakai rute aktif
+  // untuk menandai sisi yang dipakai rute aktif.
   const edgeAktif = {};
   aktif.ruas.forEach((r, i) => (edgeAktif[`${r.dari}-${r.ke}`] = WARNA[i % WARNA.length]));
 
-  // buat gambar graph lingkaran pakai SVG
+  // untuk membuat gambar graph lingkaran memakai SVG.
   const n = titik.length;
   const pos = titik.map((_, i) => {
     const sudut = -Math.PI / 2 + (2 * Math.PI * i) / n;
@@ -418,7 +418,7 @@ function bukaModal() {
 
   $('graph-svg-container').innerHTML = `<svg viewBox="0 0 360 290">${garisDasar}${garisAktif}${bulatan}</svg>`;
 
-  // buat isi tabel matriks jarak NxN
+  // membuat tabel matriks jarak NxN.
   const head = titik.map((t) => `<th>${t.kode}</th>`).join('');
   const body = matriks.map((row, i) => `
     <tr>
@@ -431,7 +431,7 @@ function bukaModal() {
   $('graph-modal').classList.remove('hidden');
 }
 
-// buat pasang event klik di tombol
+// memasang event klik di tombol.
 $('btn-sequential').onclick = () => jalankan('sequential');
 $('btn-greedy').onclick = () => jalankan('greedy');
 $('tab-sequential').onclick = () => tampilinMode('sequential');

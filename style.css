@@ -1,5 +1,5 @@
 :root {
-  /* buat variabel warna tema shadcn */
+  /* variabel warna tema shadcn. */
   --background: #ffffff;
   --sidebar-bg: #fafafa;
   --foreground: #09090b;
@@ -29,7 +29,7 @@
   --border-strong: #d4d4d8;
   --ring: #18181b;
 
-  /* buat warna titik peta & highlight */
+  /* warna titik peta dan highlight. */
   --semantic-origin: #16a34a;
   --semantic-origin-soft: #f0fdf4;
   --semantic-origin-border: #bbf7d0;
@@ -44,12 +44,12 @@
   --warning-border: #fde68a;
   --warning-text: #92400e;
 
-  /* buat ukuran sudut (border-radius) */
+  /* ukuran sudut (border-radius). */
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* buat bayangan tipis */
+  /* bayangan tipis. */
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
@@ -78,7 +78,7 @@ body {
   display: none !important;
 }
 
-/* buat layout utama sidebar + map */
+/* untuk layout utama sidebar dan map. */
 .app-shell {
   display: flex;
   height: 100dvh;
@@ -86,7 +86,7 @@ body {
   overflow: hidden;
 }
 
-/* buat style sidebar kiri */
+/* untuk style sidebar kiri. */
 .sidebar {
   width: 416px;
   min-width: 356px;
@@ -126,7 +126,7 @@ body {
   font-weight: 400;
 }
 
-/* buat box panduan di header */
+/* untuk box panduan di header. */
 .guide-banner {
   background: var(--sidebar-bg);
   border: 1px solid var(--border);
@@ -152,7 +152,7 @@ body {
   gap: 14px;
 }
 
-/* buat kartu konten */
+/* untuk kartu konten. */
 .panel-card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -177,7 +177,7 @@ body {
   color: var(--card-foreground);
 }
 
-/* buat badge jumlah titik */
+/* untuk badge jumlah titik. */
 .count-badge {
   font-size: 0.72rem;
   font-weight: 500;
@@ -189,7 +189,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* buat daftar titik perjalanan */
+/* untuk daftar titik perjalanan. */
 .points-list {
   list-style: none;
   margin: 0 0 14px;
@@ -293,7 +293,7 @@ body {
   color: var(--destructive);
 }
 
-/* buat style tombol */
+/* untuk style tombol. */
 .action-group {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -343,7 +343,7 @@ body {
   cursor: not-allowed;
 }
 
-/* buat tombol utama hitam */
+/* untuk tombol utama hitam. */
 .btn-primary {
   background: var(--primary);
   color: var(--primary-foreground);
@@ -354,7 +354,7 @@ body {
   background: var(--primary-hover);
 }
 
-/* buat tombol sekunder putih */
+/* untuk tombol sekunder putih. */
 .btn-secondary {
   background: var(--background);
   color: var(--foreground);
@@ -367,14 +367,14 @@ body {
   border-color: var(--border-strong);
 }
 
-/* buat tombol ukuran kecil */
+/* untuk tombol ukuran kecil. */
 .btn-sm {
   height: 32px;
   padding: 0 10px;
   font-size: 0.775rem;
 }
 
-/* buat tombol lihat graph */
+/* untuk tombol lihat graph. */
 .btn-ghost {
   background: var(--background);
   color: var(--foreground);
@@ -386,7 +386,7 @@ body {
   background: var(--accent);
 }
 
-/* buat tombol reset */
+/* untuk tombol reset. */
 .btn-danger-ghost {
   background: transparent;
   color: var(--muted-foreground);
@@ -397,7 +397,7 @@ body {
   color: var(--destructive);
 }
 
-/* buat banner peringatan */
+/* untuk banner peringatan. */
 .alert-banner {
   background: var(--warning-bg);
   border: 1px solid var(--warning-border);
@@ -408,7 +408,7 @@ body {
   line-height: 1.45;
 }
 
-/* buat tab pindah mode rute */
+/* untuk tab pindah mode rute. */
 .results-stack {
   display: flex;
   flex-direction: column;
@@ -469,7 +469,7 @@ body {
   color: var(--foreground);
 }
 
-/* buat ringkasan total jarak & urutan */
+/* untuk ringkasan total jarak dan urutan. */
 .summary-top {
   display: flex;
   justify-content: space-between;
@@ -569,7 +569,7 @@ body {
   font-size: 0.75rem;
 }
 
-/* buat style tabel ruas & perbandingan */
+/* untuk style tabel ruas dan perbandingan. */
 .table-wrap {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -665,7 +665,7 @@ body {
   text-wrap: pretty;
 }
 
-/* buat area nampilin map */
+/* untuk area menampilkan map. */
 .map-stage {
   flex: 1;
   position: relative;
@@ -776,7 +776,7 @@ body {
   background: var(--semantic-dest);
 }
 
-/* buat pin titik & label jarak di map */
+/* untuk pin titik dan label jarak di map. */
 .custom-map-pin-wrapper,
 .segment-label-wrapper,
 .moving-dot-wrapper {
@@ -784,7 +784,7 @@ body {
   border: none;
 }
 
-/* buat titik bulat bergerak di sepanjang rute */
+/* untuk titik bulat bergerak di sepanjang rute. */
 .moving-dot {
   position: relative;
   width: 16px;
@@ -875,7 +875,7 @@ body {
   background: var(--seg-color, #18181b);
 }
 
-/* buat modal visualisasi graph & matriks */
+/* untuk modal visualisasi graph dan matriks. */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1067,7 +1067,7 @@ body {
   color: var(--foreground);
 }
 
-/* buat tampilan responsif di layar HP */
+/* untuk tampilan responsif di layar HP. */
 @media (max-width: 860px) {
   .app-shell {
     flex-direction: column-reverse;
